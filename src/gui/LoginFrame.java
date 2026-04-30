@@ -17,6 +17,7 @@ import java.awt.geom.RoundRectangle2D;
 public class LoginFrame extends JFrame {
     private JTextField usernameField;
     private JPasswordField passwordField;
+    private JLabel statusLabel;
     private DBConnection db;
 
     public LoginFrame(DBConnection db) {
@@ -77,11 +78,7 @@ public class LoginFrame extends JFrame {
         StyledButton loginButton = new StyledButton("AUTH SYSTEM ENTRY");
         loginButton.addActionListener(this::handleLogin);
         
-        // 4. Status Footer
-        JLabel statusLabel = new JLabel("● SYSTEM STATUS: ONLINE");
-        statusLabel.setFont(new Font("Consolas", Font.BOLD, 9));
-        statusLabel.setForeground(new Color(0, 255, 127, 150));
-        statusLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // 4. Status Footer (Initialized later)
         
         // Assembly
         card.add(titleLabel);
@@ -99,7 +96,14 @@ public class LoginFrame extends JFrame {
         
         card.add(loginButton);
         card.add(Box.createRigidArea(new Dimension(0, 30)));
-        card.add(statusLabel);
+        
+        // Dynamic status label field initialization
+        this.statusLabel = new JLabel();
+        updateStatusLabel();
+        this.statusLabel.setFont(new Font("Consolas", Font.BOLD, 9));
+        this.statusLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        
+        card.add(this.statusLabel);
         
         bgPanel.add(card);
         add(bgPanel);
@@ -143,27 +147,53 @@ public class LoginFrame extends JFrame {
     }
     
     private void handleLogin(ActionEvent e) {
-        if (!db.isConnected()) {
-            JOptionPane.showMessageDialog(this, "CRITICAL ERROR\nDatabase not connected. Check logs.", "System Error", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
         String username = usernameField.getText();
         String password = new String(passwordField.getPassword());
 
+        // Check if database is connected
+        if (!db.isConnected()) {
+            // Requirement 4: Show user message popup
+            JOptionPane.showMessageDialog(this, 
+                "Database not connected. Running in Offline Mode.", 
+                "Offline Mode", JOptionPane.INFORMATION_MESSAGE);
+            
+            // Requirement 2: Implement Offline Mode login (admin/admin123)
+            if (username.equals("admin") && password.equals("admin123")) {
+                JOptionPane.showMessageDialog(this, "Login Successful (Offline Mode)!");
+                launchDashboard();
+            } else {
+                JOptionPane.showMessageDialog(this, "Invalid Credentials for Offline Mode!");
+            }
+            return;
+        }
+
+        // Online mode validation
         if (db.validateUser(username, password)) {
             JOptionPane.showMessageDialog(this, "Login Successful!");
-
-            try {
-                DashboardFrame dashboard = new DashboardFrame(db);
-                dashboard.setVisible(true);
-                this.dispose();
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                JOptionPane.showMessageDialog(this, "DASHBOARD ERROR\nFailed to launch dashboard: " + ex.getMessage());
-            }
+            launchDashboard();
         } else {
             JOptionPane.showMessageDialog(this, "Invalid Credentials!");
+        }
+    }
+
+    private void launchDashboard() {
+        try {
+            DashboardFrame dashboard = new DashboardFrame(db);
+            dashboard.setVisible(true);
+            this.dispose();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "DASHBOARD ERROR\nFailed to launch dashboard: " + ex.getMessage());
+        }
+    }
+
+    private void updateStatusLabel() {
+        if (db != null && db.isConnected()) {
+            statusLabel.setText("● DATABASE: ONLINE");
+            statusLabel.setForeground(new Color(0, 255, 127, 150));
+        } else {
+            statusLabel.setText("● DATABASE: OFFLINE");
+            statusLabel.setForeground(new Color(255, 100, 100, 200));
         }
     }
 

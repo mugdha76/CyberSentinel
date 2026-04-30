@@ -26,7 +26,9 @@ public class DBConnection {
             connection = DriverManager.getConnection(Constants.DB_URL, Constants.DB_USER, Constants.DB_PASSWORD);
             System.out.println("Database connected successfully.");
         } catch (Exception e) {
-            System.err.println("Database connection failed: " + e.getMessage());
+            // If connection fails, do NOT crash the application
+            System.out.println("Database not connected. Running in offline mode.");
+            connection = null; // Ensure connection is null on failure
         }
     }
 
@@ -102,6 +104,13 @@ public class DBConnection {
         } catch (SQLException e) {
             System.err.println("Error inserting log: " + e.getMessage());
         }
+    }
+
+    /**
+     * Overloaded method for simpler log insertion without IP.
+     */
+    public void insertLog(String activity) {
+        insertLog(activity, null);
     }
 
     /**

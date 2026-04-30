@@ -102,9 +102,19 @@ public class DashboardFrame extends JFrame {
         title.setForeground(Constants.COLOR_ACCENT);
         panel.add(title, BorderLayout.WEST);
         
+        JPanel rightHeader = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 15));
+        rightHeader.setOpaque(false);
+
+        JLabel dbStatusLabel = new JLabel(db.isConnected() ? "DATABASE: ONLINE " : "DATABASE: OFFLINE ");
+        dbStatusLabel.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        dbStatusLabel.setForeground(db.isConnected() ? new Color(0, 255, 127) : new Color(255, 100, 100));
+        rightHeader.add(dbStatusLabel);
+
         threatLevelLabel = new JLabel("SYSTEM INTEGRITY: SCANNING... ");
-        threatLevelLabel.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        panel.add(threatLevelLabel, BorderLayout.EAST);
+        threatLevelLabel.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        rightHeader.add(threatLevelLabel);
+        
+        panel.add(rightHeader, BorderLayout.EAST);
         
         return panel;
     }
@@ -424,9 +434,12 @@ public class DashboardFrame extends JFrame {
 
 
     private void refreshData() {
+        // Requirement 3 & 5: Prevent crashes and keep features working without DB
         List<String> logs = db.fetchLogs();
         List<String> alerts = db.fetchAlerts();
 
+        // If offline, lists will be empty but we can still show totals from current session if we had local tracking,
+        // but for now we follow the requirement to just use what's available (which is empty lists from DBConnection).
         totalLogsLabel.setText(String.valueOf(logs.size()));
         totalAlertsLabel.setText(String.valueOf(alerts.size()));
         long highRiskCount = alerts.stream().filter(a -> a.contains("HIGH") || a.contains("CRITICAL")).count();
