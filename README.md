@@ -20,6 +20,21 @@ Instead of working with real network data, the system uses simulated and file-ba
 
 ---
 
+## Offline Mode
+
+This project supports an Offline Mode to ensure it runs even if the MySQL database is not configured.
+
+If the database connection fails:
+- The system automatically switches to offline mode
+- Default login can be used:
+  - Username: admin
+  - Password: admin123
+- Core features like simulation, detection, and dashboard continue to work
+
+This ensures the application is portable and can run on any system without additional setup.
+
+---
+
 ## How the System Works
 
 When an activity is triggered (either manually or from a log file), it is first recorded as a log entry.
