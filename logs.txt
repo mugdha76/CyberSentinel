@@ -1,0 +1,5 @@
+Failed login attempt from user admin
+Multiple failed login attempts detected
+Unauthorized access to secure file
+User requested password reset urgently
+Suspicious login attempt detected
