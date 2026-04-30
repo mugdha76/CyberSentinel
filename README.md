@@ -13,10 +13,10 @@ Instead of working with real network data, the system uses simulated and file-ba
 - Simulation of multiple cyber attacks (Brute Force, Phishing, Unauthorized Access)  
 - Detection of suspicious activities using rule-based logic  
 - Generation of alerts with severity levels (Low, Medium, High)  
-- Risk scoring system for different threats  
+- Basic risk scoring mechanism for different threats  
 - Dashboard interface to display logs and alerts  
 - Support for reading log data from external file  
-- Live simulation mode for continuous monitoring  
+- Live simulation mode for simulated real-time monitoring  
 
 ---
 
