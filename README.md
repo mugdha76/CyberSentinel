@@ -30,3 +30,65 @@ The detection engine then processes the activity using predefined rules:
 - Unauthorized access attempts generate alerts  
 
 If a threat is detected, the system generates an alert with severity and risk score, which is displayed on the dashboard.
+
+## Technologies Used
+
+- Java (Core + Object-Oriented Programming concepts)  
+- Java Swing (for graphical user interface)  
+- MySQL (for database management)  
+- JDBC (for database connectivity)  
+
+---
+
+## Project Structure
+
+- `gui/` → Contains dashboard and login interface  
+- `model/` → Includes classes like Alert, User, and Attack  
+- `service/` → Contains detection logic (DetectionEngine)  
+- `database/` → Handles database connection and queries  
+- `util/` → Helper and utility classes  
+
+---
+
+## How to Run the Project
+
+1. Open the project in VS Code or IntelliJ  
+2. Make sure MySQL is installed and running  
+3. Add MySQL connector JAR file in the `lib` folder  
+4. Run the `Main.java` file  
+
+---
+
+## Team
+
+- Mugdha Saraswat (Team Lead)  
+  Worked on system design, backend logic, detection engine, and integration.
+
+- Ankit Thakur  
+  Contributed to implementation of core features, testing, and debugging.
+
+- Vaishnavi Srivastava  
+  Worked on GUI improvements, documentation, and overall project presentation.
+
+---
+
+## What We Learned
+
+- Practical implementation of OOP concepts  
+- Designing GUI using Java Swing  
+- Connecting Java applications with databases  
+- Structuring a complete multi-module project  
+
+---
+
+## Note
+
+This project is simulation-based and does not detect real cyber attacks. It is designed to demonstrate how detection systems work in a simplified environment.
+
+---
+
+## Future Scope
+
+- Integration with real-time log monitoring systems  
+- Advanced detection techniques  
+- Web-based version of the application
